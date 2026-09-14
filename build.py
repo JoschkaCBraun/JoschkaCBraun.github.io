@@ -15,7 +15,7 @@ def get_personal_data() -> Tuple[List[str], str, str, str]:
     orcid = "0009-0001-0281-2091"
     bio_text = f"""
                 <p>
-                    I’m a researcher at <a href="https://www.apolloresearch.ai/" target="_blank">Apollo Research</a>, working on a science of scheming. I study how misaligned behaviours emerge and persist during RL post-training.
+                    I’m an AI safety researcher at <a href="https://www.apolloresearch.ai/" target="_blank">Apollo Research</a>, working on a science of scheming. I study how misaligned behaviours emerge and persist during RL post-training.
                 </p>
                 <p>
                     Previously, I researched <a href="https://arxiv.org/abs/2604.28182" target="_blank">exploration hacking</a> at <a href="https://www.matsprogram.org/" target="_blank">MATS</a> and <a href="https://arxiv.org/abs/2505.22637" target="_blank">steering vectors</a> at the universities of Tübingen and Cambridge.
@@ -290,7 +290,7 @@ def get_index_html() -> str:
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Joschka Braun is a researcher at Apollo Research studying how misaligned behaviours emerge and persist during RL post-training.">
+        <meta name="description" content="Joschka Braun is an AI safety researcher at Apollo Research studying how misaligned behaviours emerge and persist during RL post-training.">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
         <title>{name[0] + ' ' + name[1]}</title>
