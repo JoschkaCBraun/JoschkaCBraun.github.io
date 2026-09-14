@@ -18,10 +18,10 @@ def get_personal_data() -> Tuple[List[str], str, str, str]:
                     I’m a researcher at <a href="https://www.apolloresearch.ai/" target="_blank">Apollo Research</a>, working on a science of scheming. I study how misaligned behaviours emerge and persist during RL post-training.
                 </p>
                 <p>
-                    I expect AI to be transformative, and I want to help make it safe and socially beneficial.
+                    Previously, I researched <a href="https://arxiv.org/abs/2604.28182" target="_blank">exploration hacking</a> at <a href="https://www.matsprogram.org/" target="_blank">MATS</a> and <a href="https://arxiv.org/abs/2505.22637" target="_blank">steering vectors</a> at the universities of Tübingen and Cambridge.
                 </p>
                 <p>
-                    Previously, I researched <a href="https://arxiv.org/abs/2604.28182" target="_blank">exploration hacking</a> at <a href="https://www.matsprogram.org/" target="_blank">MATS</a> and <a href="https://arxiv.org/abs/2505.22637" target="_blank">steering vectors</a> at the universities of Tübingen and Cambridge.
+                    I expect AI to be transformative, and I want to help make it safe and socially beneficial.
                 </p>
                 """
     footer = """
