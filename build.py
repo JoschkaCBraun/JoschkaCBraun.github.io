@@ -18,7 +18,10 @@ def get_personal_data() -> Tuple[List[str], str, str, str]:
                     I’m a researcher at <a href="https://www.apolloresearch.ai/" target="_blank">Apollo Research</a>, working on a science of scheming. I study how misaligned behaviours emerge and persist during RL post-training.
                 </p>
                 <p>
-                    Previously, I researched <a href="https://arxiv.org/abs/2604.28182" target="_blank">exploration hacking</a> at <a href="https://www.matsprogram.org/" target="_blank">MATS</a> and <a href="https://arxiv.org/abs/2505.22637" target="_blank">steering vectors</a> at the universities of Cambridge and Tübingen.
+                    I expect AI to be transformative, and I want to help make it safe and socially beneficial.
+                </p>
+                <p>
+                    Previously, I researched <a href="https://arxiv.org/abs/2604.28182" target="_blank">exploration hacking</a> at <a href="https://www.matsprogram.org/" target="_blank">MATS</a> and <a href="https://arxiv.org/abs/2505.22637" target="_blank">steering vectors</a> at the universities of Tübingen and Cambridge.
                 </p>
                 """
     footer = """
@@ -306,7 +309,7 @@ def get_index_html() -> str:
                 </div>
                 <div class="col-md-4 text-center" style="">
                     <div style="width: 220px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin: 0 auto;">
-                        <img src="assets/img/profile-2026.jpg" width="7464" height="7464" style="display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); transform-origin: 50% 0;" alt="Joschka Braun">
+                        <img src="assets/img/profile-2026.jpg" width="7464" height="7464" style="display: block; width: 100%; height: 100%; object-fit: cover; transform: translateX(-10px) scale(1.35); transform-origin: 50% 0;" alt="Joschka Braun">
                     </div>
                 </div>
             </div>
