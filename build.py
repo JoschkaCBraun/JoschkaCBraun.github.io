@@ -73,6 +73,16 @@ def get_author_dict() -> Dict[str, str]:
         "Helen Yannakoudakis": "https://www.kcl.ac.uk/people/helen-yannakoudakis",
         "Achu Menon": "https://achyutha11.github.io/",
         "Perusha Moodley": "https://scholar.google.com/citations?user=gGLCnwMAAAAJ",
+        "Teun van der Weij": "https://teunvanderweij.com/",
+        "Paul M. Schindler": "https://www.linkedin.com/in/paul-manuel-schindler-13061998",
+        "Paul Schindler": "https://www.linkedin.com/in/paul-manuel-schindler-13061998",
+        "Gabriel Wu": "https://gabrieldwu.com/about/",
+        "Richard Qi": "https://www.linkedin.com/in/rqi3",
+        "Buck Shlegeris": "https://www.shlegeris.com/",
+        "Alexander Meinke": "https://www.alexmeinke.de/",
+        "Eduard Hübner": "https://de.linkedin.com/in/eduard-h%C3%BCbner-9b3400154",
+        "Nina Żukowska": "https://explainablemachines.com/members/nina-zukowska.html",
+        "Alexander Panfilov": "https://kotekjedi.github.io/",
     }
 
 
