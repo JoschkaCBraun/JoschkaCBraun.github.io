@@ -89,7 +89,10 @@ def generate_person_html(
     for p in persons:
         string_part_i = ""
         for name_part_i in (
-            p.get_part("first") + p.get_part("middle") + p.get_part("last")
+            p.get_part("first")
+            + p.get_part("middle")
+            + p.get_part("prelast")
+            + p.get_part("last")
         ):
             if string_part_i != "":
                 string_part_i += " "
@@ -118,14 +121,20 @@ def generate_person_html(
     return s
 
 
-def get_paper_entry(entry_key, entry) -> str:
-    """Generate HTML for a paper entry."""
-    s = """<div style="margin-bottom: 3em;"> <div class="row"><div class="col-sm-3">"""
-    s += f"""<img src="{entry.fields['img']}" class="img-fluid img-thumbnail" alt="Project image">"""
-    s += """</div><div class="col-sm-9">"""
+def get_paper_entry(entry_key, entry, *, prefer_blog=False) -> str:
+    """Generate HTML for a paper, post, or project entry."""
+    s = """<div style="margin-bottom: 3em;"> <div class="row">"""
+    if "img" in entry.fields:
+        s += """<div class="col-sm-3">"""
+        s += f"""<img src="{entry.fields['img']}" class="img-fluid img-thumbnail" alt="Project image">"""
+        s += """</div><div class="col-sm-9">"""
+    else:
+        s += """<div class="col-sm-9 offset-sm-3">"""
 
-    # Prefer paper and slide links when available; otherwise link the post or project.
-    if "pdf" in entry.fields.keys():
+    # Blog titles link to the post, while paper titles link to the publication.
+    if prefer_blog and "blog" in entry.fields:
+        fields_key = "blog"
+    elif "pdf" in entry.fields.keys():
         fields_key = "pdf"
     elif "slides" in entry.fields.keys():
         fields_key = "slides"
@@ -155,9 +164,13 @@ def get_paper_entry(entry_key, entry) -> str:
         "video": "Video",
         "poster": "Poster",
         "code": "Code",
+        "data": "Data",
         "slides": "Slides",
         "arxiv": "arXiv",
         "blog": "Blog",
+        "blogversion": "Blog version",
+        "ai4good": "AI4GOOD poster",
+        "tae": "Trust-AI-Eval poster",
     }
     i = 0
     for k, v in artefacts.items():
@@ -166,8 +179,6 @@ def get_paper_entry(entry_key, entry) -> str:
                 s += " / "
             s += f"""<a href="{entry.fields[k]}" target="_blank">{v}</a>"""
             i += 1
-        else:
-            print(f"[{entry_key}] Warning: Field {k} missing!")
 
     cite_type = "misc" if entry.type == "misc" else "InProceedings"
     cite = "<pre><code>@" + cite_type + "{" + f"{entry_key},\n"
@@ -237,15 +248,14 @@ def get_public_debate_entry(entry_key, entry) -> str:
     s += """ </div> </div> </div>"""
     return s
 
-def get_publications_html() -> str:
-    """Generate HTML for the publications."""
+def get_bibliography_html(filename, *, prefer_blog=False) -> str:
+    """Render entries in their order in a BibTeX file."""
     parser = bibtex.Parser()
-    bib_data = parser.parse_file("publication_list.bib")
-    keys = bib_data.entries.keys()
-    s = ""
-    for k in keys:
-        s += get_paper_entry(k, bib_data.entries[k])
-    return s
+    bib_data = parser.parse_file(filename)
+    return "".join(
+        get_paper_entry(key, entry, prefer_blog=prefer_blog)
+        for key, entry in bib_data.entries.items()
+    )
 
 def get_talks_html() -> str:
     """Generate HTML for the talks."""
@@ -267,21 +277,12 @@ def get_public_debates_html() -> str:
         s += get_public_debate_entry(k, bib_data.entries[k])
     return s
 
-def get_misc_html() -> str:
-    """Generate HTML for the miscellaneous."""
-    parser = bibtex.Parser()
-    bib_data = parser.parse_file("miscellaneous_list.bib")
-    keys = bib_data.entries.keys()
-    s = ""
-    for k in keys:
-        s += get_paper_entry(k, bib_data.entries[k])
-    return s
-
 def get_index_html() -> str:
     """Generate the HTML for the index page."""
-    pub = get_publications_html()
+    pub = get_bibliography_html("publication_list.bib")
+    research_blog = get_bibliography_html("research_blog_posts.bib", prefer_blog=True)
     talks = get_talks_html()
-    misc = get_misc_html()
+    misc = get_bibliography_html("miscellaneous_list.bib")
     public_debates = get_public_debates_html()
     name, bio_text, footer, links_html = get_personal_data()
     s = f"""
@@ -317,6 +318,12 @@ def get_index_html() -> str:
                 <div class="col-sm-12" style="">
                     <h4>Publications</h4>
                     {pub}
+                </div>
+            </div>
+            <div class="row" style="margin-top: 3em;">
+                <div class="col-sm-12" style="">
+                    <h4>Research Blog Posts</h4>
+                    {research_blog}
                 </div>
             </div>
             <div class="row" style="margin-top: 3em;">
